@@ -1,0 +1,149 @@
+{
+  "name": "simple",
+  "created_utc": "2026-11-29T10:45:25+00:00",
+  "question": "What time do you open on Sunday?",
+  "model": "qwen3:1.7b",
+  "think": true,
+  "max_steps": 6,
+  "asks": 1,
+  "plan": [
+    "What time do you open on Sunday?"
+  ],
+  "plan_raw": "(single ask: kept as one question, planner not called)",
+  "subquestions": [
+    {
+      "number": 1,
+      "text": "What time do you open on Sunday?",
+      "status": "answered",
+      "searches": 1,
+      "ok_results": 1,
+      "relevant": 1,
+      "rejected": [],
+      "evidence": [
+        "hours_access.txt#00 (0.143)",
+        "hours_access.txt#01 (0.176)",
+        "hours_access.txt#04 (0.213)"
+      ]
+    }
+  ],
+  "steps_used": 2,
+  "stop_reason": "final_answer",
+  "tool_calls_total": 1,
+  "app_recovery_calls": 0,
+  "sources": [
+    "hours_access.txt"
+  ],
+  "synthesis": {
+    "lines": [
+      {
+        "number": 1,
+        "llm_called": true,
+        "raw": "Sunday: 9:00 to 17:00 [hours_access.txt]",
+        "found": true,
+        "line": "Sunday: 9:00 to 17:00 [hours_access.txt]",
+        "dropped_citations": [],
+        "citation_appended": false,
+        "evidence_files": [
+          "hours_access.txt"
+        ]
+      }
+    ],
+    "llm_calls": 1,
+    "format_ok": true,
+    "conflicts": []
+  },
+  "answer": "Confirmed (from café documents)\n- What time do you open on Sunday?: Sunday: 9:00 to 17:00 [hours_access.txt]\n\nNot found in café documents\n- Nothing missing",
+  "steps": [
+    {
+      "step": 1,
+      "injected": false,
+      "thought": "I'll search the cafe's documents for information about opening hours, specifically Sunday.",
+      "status_reported": {
+        "1": "missing",
+        "2": "missing"
+      },
+      "status_rejected": [
+        "1=missing rejected: searched only 0 time(s)"
+      ],
+      "thinking": "Okay, let's tackle the user's question: \"What time do you open on Sunday?\" The sub-question is 1, which is exactly this question. So first, I need to find the answer to this. The user mentioned the cafe The Wandering Kettle, so I should check their documents. The tools available include search_cafe_docs and list_topics. Since the user is asking about opening hours, the topic \"hours\" is relevant. I'll use search_cafe_docs with the topic set to \"hours\" to find the relevant passages. I'll call the search_cafe_docs function with the query \"What time do you open on Sunday?\" and the topic \"hours\". T...",
+      "content": "Thought: I'll search the cafe's documents for information about opening hours, specifically Sunday.\nStatus: 1=missing, 2=missing\n\n",
+      "calls": [
+        {
+          "by": "llm",
+          "tool": "search_cafe_docs",
+          "args": {
+            "query": "What time do you open on Sunday?",
+            "topic": "hours"
+          },
+          "status": "ok",
+          "relevant": true,
+          "relevance_reply": "YES",
+          "top_k_clamped_from": null,
+          "sources": [
+            "hours_access.txt"
+          ],
+          "observation_preview": "[1] source: hours_access.txt | section: WHEN WE ARE OPEN | chunk_id: hours_access.txt#00 | distance: 0.143 The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 to 20:00 Friday: 8:00 to 22:00 Saturday: 9:00 to 22:00 Sunday: 9:00 to 17:00 We are closed every Wednesday because that is when the roasting happens and..."
+        }
+      ],
+      "skipped_calls": [],
+      "subquestion": 1,
+      "decision": "tool_call",
+      "app_note": "[App note] No open sub-questions (1=answered). If that is right, finish now (Thought + Status, no tool call).",
+      "next": "observation sent back to the LLM -> step 2"
+    },
+    {
+      "step": 2,
+      "injected": false,
+      "thought": "Sub-question 1 is answered with the information from the search results. No further tool calls are needed since all sub-questions are resolved.",
+      "status_reported": {
+        "1": "answered"
+      },
+      "status_rejected": [],
+      "thinking": "Okay, let's see. The user asked, \"What time do you open on Sunday?\" And the sub-question is 1. The tool call was made to search the cafe's documents for opening hours, specifically Sunday. The response from the tool showed that on Sunday, the cafe opens at 9:00 AM and closes at 5:00 PM. The answer is clear here. The status says sub-question 1 is answered. There are no open sub-questions left, so no further tool calls are needed. The answer should just be the time from the search results.",
+      "content": "Thought: Sub-question 1 is answered with the information from the search results. No further tool calls are needed since all sub-questions are resolved.\nStatus: 1=answered",
+      "calls": [],
+      "skipped_calls": [],
+      "subquestion": null,
+      "decision": "finish",
+      "next": "final synthesis"
+    }
+  ],
+  "history": [
+    {
+      "role": "system",
+      "content": "You are a careful research assistant for the cafe The Wandering Kettle. You know nothing about this cafe yourself. Every fact must come from a tool result. The question has been split into numbered sub-questions. Work through them ONE tool call at a time. Every turn, start with exactly these two lines: Thought: <one or two lines: which sub-questions are answered, which are still open, what you do next> Status: <every sub-question as number=answered, open or missing, e.g. 1=answered, 2=open, 3=open> Then call ONE tool, usually search_cafe_docs with a short query for one open sub-question. - Read each result. If it is about something else (for example parking when you asked about seating), the sub-question is still open: search again with different words, a different topic, or no topic. - A sub-question is missing only after 2 different searches found nothing about it. - Never invent facts. Something similar is not the same: a rule about dogs is not a rule about cats. When every sub-question is answered or missing, write the Thought and Status lines and do NOT call a tool. The final answer is then written from your search results."
+    },
+    {
+      "role": "user",
+      "content": "Question: What time do you open on Sunday? Sub-questions: 1. What time do you open on Sunday?"
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: I'll search the cafe's documents for information about opening hours, specifically Sunday. Status: 1=missing, 2=missing",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search_cafe_docs",
+            "arguments": {
+              "query": "What time do you open on Sunday?",
+              "topic": "hours"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_name": "search_cafe_docs",
+      "content": "[1] source: hours_access.txt | section: WHEN WE ARE OPEN | chunk_id: hours_access.txt#00 | distance: 0.143 The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 to 20:00 Friday: 8:00 to 22:00 Saturday: 9:00 to 22:00 Sunday: 9:00 to 17:00 We are closed every Wednesday because that is when the roasting happens and the whole ground floor smells of smoke. We also close for the first week of January and for three days in mid August. [2] source: hours_access.txt | section: WHEN WE ARE OPEN | chunk_id: hours_access.txt#01 | distance: 0.176 The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN We also close for the first week of January and for three days in mid August. The last order is taken fifteen minutes before we lock the door. [3] source: hours_access.txt | section: PARKING AND BICYCLES | chunk_id: hours_access.txt#04 | distance: 0.213 The Wandering Kettle - Hours and Directions > PARKING AND BICYCLES We have no car park. The coin lot behind the post office charges $2.00 per hour and is the closest option. Bicycles can be left in the rack beside the green door. There is room for about eight. On weekend afternoons it fills up, and the police do ticket bicycles left on the pavement itself. [App check] Relevance check: YES, this answers sub-question 1. Its passages were kept as evidence. [App note] No open sub-questions (1=answered). If that is right, finish now (Thought + Status, no t..."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: Sub-question 1 is answered with the information from the search results. No further tool calls are needed since all sub-questions are resolved. Status: 1=answered"
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmed (from café documents) - What time do you open on Sunday?: Sunday: 9:00 to 17:00 [hours_access.txt] Not found in café documents - Nothing missing"
+    }
+  ]
+}

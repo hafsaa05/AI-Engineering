@@ -1,0 +1,247 @@
+{
+  "name": "error_recovery",
+  "created_utc": "2026-11-29T10:46:09+00:00",
+  "question": "How much is a flat white?",
+  "model": "qwen3:1.7b",
+  "think": true,
+  "max_steps": 6,
+  "asks": 1,
+  "plan": [
+    "How much is a flat white?"
+  ],
+  "plan_raw": "(single ask: kept as one question, planner not called)",
+  "subquestions": [
+    {
+      "number": 1,
+      "text": "How much is a flat white?",
+      "status": "answered",
+      "searches": 1,
+      "ok_results": 1,
+      "relevant": 1,
+      "rejected": [],
+      "evidence": [
+        "menu_drinks.txt#00 (0.153)",
+        "menu_drinks.txt#01 (0.169)",
+        "menu_food.txt#02 (0.196)"
+      ]
+    }
+  ],
+  "steps_used": 4,
+  "stop_reason": "final_answer",
+  "tool_calls_total": 3,
+  "app_recovery_calls": 0,
+  "sources": [
+    "menu_drinks.txt",
+    "menu_food.txt"
+  ],
+  "synthesis": {
+    "lines": [
+      {
+        "number": 1,
+        "llm_called": true,
+        "raw": "Flat White - $4.00 [menu_drinks.txt]",
+        "found": true,
+        "line": "Flat White - $4.00 [menu_drinks.txt]",
+        "dropped_citations": [],
+        "citation_appended": false,
+        "evidence_files": [
+          "menu_drinks.txt",
+          "menu_food.txt"
+        ]
+      }
+    ],
+    "llm_calls": 1,
+    "format_ok": true,
+    "conflicts": []
+  },
+  "answer": "Confirmed (from café documents)\n- How much is a flat white?: Flat White - $4.00 [menu_drinks.txt]\n\nNot found in café documents\n- Nothing missing",
+  "steps": [
+    {
+      "step": 1,
+      "injected": true,
+      "thought": "(injected)",
+      "status_reported": {},
+      "status_rejected": [],
+      "thinking": "",
+      "content": "",
+      "calls": [
+        {
+          "by": "llm",
+          "tool": "search_menu",
+          "args": {
+            "query": "flat white price"
+          },
+          "status": "unknown_tool",
+          "relevant": null,
+          "relevance_reply": null,
+          "top_k_clamped_from": null,
+          "sources": [],
+          "observation_preview": "ERROR (unknown tool): there is no tool named 'search_menu'. Available tools: get_document, list_topics, search_cafe_docs. Call one of these."
+        }
+      ],
+      "skipped_calls": [],
+      "subquestion": null,
+      "decision": "tool_call",
+      "app_note": "[App note] Open sub-questions: 1. How much is a flat white? (searched 0x). If this result did not answer them, search again with different words or a different topic.",
+      "next": "observation sent back to the LLM -> step 2"
+    },
+    {
+      "step": 2,
+      "injected": true,
+      "thought": "(injected)",
+      "status_reported": {},
+      "status_rejected": [],
+      "thinking": "",
+      "content": "",
+      "calls": [
+        {
+          "by": "llm",
+          "tool": "search_cafe_docs",
+          "args": {
+            "top_k": "lots"
+          },
+          "status": "bad_args",
+          "relevant": null,
+          "relevance_reply": null,
+          "top_k_clamped_from": null,
+          "sources": [],
+          "observation_preview": "ERROR (bad arguments for search_cafe_docs): missing required argument 'query'; argument 'top_k' must be integer, got 'lots'. Arguments this tool takes: query, top_k, topic. Fix the arguments and call it again."
+        }
+      ],
+      "skipped_calls": [],
+      "subquestion": null,
+      "decision": "tool_call",
+      "app_note": "[App note] Open sub-questions: 1. How much is a flat white? (searched 0x). If this result did not answer them, search again with different words or a different topic.",
+      "next": "observation sent back to the LLM -> step 3"
+    },
+    {
+      "step": 3,
+      "injected": false,
+      "thought": "(no Thought line)",
+      "status_reported": {},
+      "status_rejected": [],
+      "thinking": "Okay, let's try again. The user asked how much a flat white costs. The previous attempts used wrong tool names and arguments. The correct tools are search_cafe_docs, get_document, and list_topics. Since the user's first attempt used search_menu which doesn't exist, I need to call search_cafe_docs with a proper query. The sub-question is about the price of a flat white. So I'll use the search_cafe_docs tool with the query \"flat white price\" and maybe set top_k to 1 to get the most relevant result. Also, check the topic filter related to menu or drinks. Let's try that.",
+      "content": "",
+      "calls": [
+        {
+          "by": "llm",
+          "tool": "search_cafe_docs",
+          "args": {
+            "query": "flat white price",
+            "top_k": 1,
+            "topic": "menu"
+          },
+          "status": "ok",
+          "relevant": true,
+          "relevance_reply": "YES",
+          "top_k_clamped_from": 1,
+          "sources": [
+            "menu_drinks.txt",
+            "menu_food.txt"
+          ],
+          "observation_preview": "(note: top_k was raised from 1 to 3, the minimum) [1] source: menu_drinks.txt | section: ESPRESSO BAR | chunk_id: menu_drinks.txt#00 | distance: 0.153 The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 [2] source: menu_drinks.txt | section: ESPRESSO BAR | chunk_id: menu_drinks.txt#01 | distance: 0.169 The Wanderin..."
+        }
+      ],
+      "skipped_calls": [],
+      "subquestion": 1,
+      "decision": "tool_call",
+      "app_note": "[App note] No open sub-questions (1=answered). If that is right, finish now (Thought + Status, no tool call).",
+      "next": "observation sent back to the LLM -> step 4"
+    },
+    {
+      "step": 4,
+      "injected": false,
+      "thought": "The sub-question 1 is answered with the price of a flat white being $4.00 from the search_cafe_docs result. No further sub-questions are needed as all questions are answered.",
+      "status_reported": {
+        "1": "answered",
+        "2": "missing",
+        "3": "missing"
+      },
+      "status_rejected": [],
+      "thinking": "Okay, let's see. The user asked how much a flat white is at The Wandering Kettle. I first tried to use the search_menu tool but it didn't exist. So I had to use search_cafe_docs instead. The initial search didn't find anything, but after adjusting the parameters, I found the answer in the menu_drinks.txt file. The passage clearly states that the Flat White is $4.00. The other sections like food menu didn't relate to the question. So the answer is $4.00. No further sub-questions are needed since the answer is found.",
+      "content": "Thought: The sub-question 1 is answered with the price of a flat white being $4.00 from the search_cafe_docs result. No further sub-questions are needed as all questions are answered.\n\nStatus: 1=answered, 2=missing, 3=missing",
+      "calls": [],
+      "skipped_calls": [],
+      "subquestion": null,
+      "decision": "finish",
+      "next": "final synthesis"
+    }
+  ],
+  "history": [
+    {
+      "role": "system",
+      "content": "You are a careful research assistant for the cafe The Wandering Kettle. You know nothing about this cafe yourself. Every fact must come from a tool result. The question has been split into numbered sub-questions. Work through them ONE tool call at a time. Every turn, start with exactly these two lines: Thought: <one or two lines: which sub-questions are answered, which are still open, what you do next> Status: <every sub-question as number=answered, open or missing, e.g. 1=answered, 2=open, 3=open> Then call ONE tool, usually search_cafe_docs with a short query for one open sub-question. - Read each result. If it is about something else (for example parking when you asked about seating), the sub-question is still open: search again with different words, a different topic, or no topic. - A sub-question is missing only after 2 different searches found nothing about it. - Never invent facts. Something similar is not the same: a rule about dogs is not a rule about cats. When every sub-question is answered or missing, write the Thought and Status lines and do NOT call a tool. The final answer is then written from your search results."
+    },
+    {
+      "role": "user",
+      "content": "Question: How much is a flat white? Sub-questions: 1. How much is a flat white?"
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search_menu",
+            "arguments": {
+              "query": "flat white price"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_name": "search_menu",
+      "content": "ERROR (unknown tool): there is no tool named 'search_menu'. Available tools: get_document, list_topics, search_cafe_docs. Call one of these. [App note] Open sub-questions: 1. How much is a flat white? (searched 0x). If this result did not answer them, search again with different words or a different topic."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search_cafe_docs",
+            "arguments": {
+              "top_k": "lots"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_name": "search_cafe_docs",
+      "content": "ERROR (bad arguments for search_cafe_docs): missing required argument 'query'; argument 'top_k' must be integer, got 'lots'. Arguments this tool takes: query, top_k, topic. Fix the arguments and call it again. [App note] Open sub-questions: 1. How much is a flat white? (searched 0x). If this result did not answer them, search again with different words or a different topic."
+    },
+    {
+      "role": "assistant",
+      "content": "",
+      "tool_calls": [
+        {
+          "function": {
+            "name": "search_cafe_docs",
+            "arguments": {
+              "query": "flat white price",
+              "top_k": 1,
+              "topic": "menu"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "role": "tool",
+      "tool_name": "search_cafe_docs",
+      "content": "(note: top_k was raised from 1 to 3, the minimum) [1] source: menu_drinks.txt | section: ESPRESSO BAR | chunk_id: menu_drinks.txt#00 | distance: 0.153 The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 [2] source: menu_drinks.txt | section: ESPRESSO BAR | chunk_id: menu_drinks.txt#01 | distance: 0.169 The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every espresso drink is pulled from our house blend, \"Harbour Fog\". We roast it downstairs every Tuesday morning, so Wednesday is usually the best day to taste it. Espresso drinks arrive steaming in a heavy ceramic cup that keeps its temperature for a good twenty minutes. Ask for it over ice and we will pour the same shot over a tall glass of cubes instead. [3] source: menu_food.txt | section: PASTRY CASE | chunk_id: menu_food.txt#02 | distance: 0.196 The Wandering Kettle - Food Menu > PASTRY CASE Croissant - $2.50 Almond croissant - $3.20 Cinnamon roll - $3.10 Lemon poppy seed cake - $2.90 Banana bread - $2.80 Pastries are delivered at seven in the morning from a bakery two streets away. Whatever is left after four in the afternoon is sold at half price. Almond croissants usually disappear before noon on weekends. [App check] Relevance check: YES, this answers sub-question 1. Its passages were kept as evidence. [App note] No open sub-questions (1=answered). If ..."
+    },
+    {
+      "role": "assistant",
+      "content": "Thought: The sub-question 1 is answered with the price of a flat white being $4.00 from the search_cafe_docs result. No further sub-questions are needed as all questions are answered. Status: 1=answered, 2=missing, 3=missing"
+    },
+    {
+      "role": "assistant",
+      "content": "Confirmed (from café documents) - How much is a flat white?: Flat White - $4.00 [menu_drinks.txt] Not found in café documents - Nothing missing"
+    }
+  ]
+}

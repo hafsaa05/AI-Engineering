@@ -1,0 +1,867 @@
+{
+  "model": "qwen3:1.7b",
+  "max_distance": 0.25,
+  "created_utc": "2026-11-28T16:17:29+00:00",
+  "results": [
+    {
+      "question": "What sandwiches do you have?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "topic": "menu",
+        "query": "sandwiches",
+        "top_k": 5
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "menu_food.txt",
+          "section": "SANDWICHES",
+          "chunk_id": "menu_food.txt#01",
+          "distance": 0.136,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#03",
+          "distance": 0.184,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#02",
+          "distance": 0.192,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "ALL DAY PLATES",
+          "chunk_id": "menu_food.txt#00",
+          "distance": 0.194,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "TEA AND OTHER THINGS",
+          "chunk_id": "menu_drinks.txt#03",
+          "distance": 0.214,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "menu_drinks.txt",
+        "menu_food.txt"
+      ],
+      "top_distance": 0.136,
+      "llm_skipped": false,
+      "answer": "The Wandering Kettle offers the following sandwiches:  \n- Ham and comte on baguette - $5.80  \n- Roasted vegetable and hummus - $5.60  \n- Egg salad on milk bread - $4.90  \n- Tuna and cucumber - $5.40  \n\nThese sandwiches are made to order and take about eight minutes. If you are in a hurry, they suggest something from the pastry case instead.\n\nSources: menu_drinks.txt, menu_food.txt",
+      "cited_by_model": false,
+      "sources_appended": true,
+      "id": "C1",
+      "topic": "menu",
+      "answerable": true,
+      "expected_sources": [
+        "menu_food.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "What sandwiches do you have?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "top_k": 5,
+        "topic": "menu",
+        "query": "sandwiches"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "menu_food.txt",
+          "section": "SANDWICHES",
+          "chunk_id": "menu_food.txt#01",
+          "distance": 0.136,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#03",
+          "distance": 0.184,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#02",
+          "distance": 0.192,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "ALL DAY PLATES",
+          "chunk_id": "menu_food.txt#00",
+          "distance": 0.194,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "TEA AND OTHER THINGS",
+          "chunk_id": "menu_drinks.txt#03",
+          "distance": 0.214,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "menu_drinks.txt",
+        "menu_food.txt"
+      ],
+      "top_distance": 0.136,
+      "llm_skipped": false,
+      "answer": "The sandwiches available at The Wandering Kettle are:\n\n- Ham and comte on baguette - $5.80  \n- Roasted vegetable and hummus - $5.60  \n- Egg salad on milk bread - $4.90  \n- Tuna and cucumber - $5.40  \n\nThese sandwiches are made to order and take about eight minutes. If you are in a hurry, the staff will suggest something from the pastry case instead.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C1",
+      "topic": "menu",
+      "answerable": true,
+      "expected_sources": [
+        "menu_food.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "How much is a cafe latte?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "cafe latte price",
+        "top_k": 3
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "menu_drinks.txt",
+          "section": "ESPRESSO BAR",
+          "chunk_id": "menu_drinks.txt#00",
+          "distance": 0.117,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "ESPRESSO BAR",
+          "chunk_id": "menu_drinks.txt#01",
+          "distance": 0.121,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "BREWED COFFEE",
+          "chunk_id": "menu_drinks.txt#02",
+          "distance": 0.128,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "menu_drinks.txt"
+      ],
+      "top_distance": 0.117,
+      "llm_skipped": false,
+      "answer": "A cafe latte is $4.20 [source: menu_drinks.txt].",
+      "cited_by_model": true,
+      "sources_appended": false,
+      "id": "C2",
+      "topic": "prices",
+      "answerable": true,
+      "expected_sources": [
+        "menu_drinks.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "How much is a cafe latte?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "cafe latte",
+        "top_k": 3
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "menu_drinks.txt",
+          "section": "ESPRESSO BAR",
+          "chunk_id": "menu_drinks.txt#01",
+          "distance": 0.16,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "ESPRESSO BAR",
+          "chunk_id": "menu_drinks.txt#00",
+          "distance": 0.163,
+          "relevant": true
+        },
+        {
+          "source": "menu_drinks.txt",
+          "section": "TEA AND OTHER THINGS",
+          "chunk_id": "menu_drinks.txt#04",
+          "distance": 0.173,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "menu_drinks.txt"
+      ],
+      "top_distance": 0.16,
+      "llm_skipped": false,
+      "answer": "The cafe latte is listed as $4.20 in the ESPRESSO BAR menu.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C2",
+      "topic": "prices",
+      "answerable": true,
+      "expected_sources": [
+        "menu_drinks.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "Is the banana bread dairy free?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "Is the banana bread dairy free",
+        "topic": "allergens"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT MILK",
+          "chunk_id": "allergens.txt#01",
+          "distance": 0.149,
+          "relevant": true
+        },
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT WHEAT",
+          "chunk_id": "allergens.txt#02",
+          "distance": 0.181,
+          "relevant": true
+        },
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT ANIMAL PRODUCTS",
+          "chunk_id": "allergens.txt#04",
+          "distance": 0.224,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "allergens.txt"
+      ],
+      "top_distance": 0.149,
+      "llm_skipped": false,
+      "answer": "The banana bread contains butter, which is a dairy product. Therefore, it is not dairy free. [source: allergens.txt | section: WITHOUT MILK]",
+      "cited_by_model": true,
+      "sources_appended": false,
+      "id": "C3",
+      "topic": "allergens",
+      "answerable": true,
+      "expected_sources": [
+        "allergens.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "Is the banana bread dairy free?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "banana bread",
+        "topic": "allergens"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT MILK",
+          "chunk_id": "allergens.txt#01",
+          "distance": 0.199,
+          "relevant": true
+        },
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT WHEAT",
+          "chunk_id": "allergens.txt#02",
+          "distance": 0.2,
+          "relevant": true
+        },
+        {
+          "source": "allergens.txt",
+          "section": "WITHOUT ANIMAL PRODUCTS",
+          "chunk_id": "allergens.txt#04",
+          "distance": 0.207,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#03",
+          "distance": 0.147,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#02",
+          "distance": 0.177,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "allergens.txt",
+        "menu_food.txt"
+      ],
+      "top_distance": 0.147,
+      "llm_skipped": false,
+      "answer": "Based on the reference material, the banana bread is described as containing butter. However, it is also noted that the roasted vegetable sandwich and the rice porridge contain no dairy at all. Since the banana bread is baked using fruit that has gone too soft to serve any other way, it is implied that it does not contain dairy.\n\nTherefore, the answer is: **Yes, the banana bread is dairy free.**",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C3",
+      "topic": "allergens",
+      "answerable": true,
+      "expected_sources": [
+        "allergens.txt"
+      ],
+      "grounded": false,
+      "contradiction": "bread is dairy free",
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "What time do you close on Friday, and do I have to climb stairs to get in?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "What time do you close on Friday, and do I have to climb stairs to get in?",
+        "top_k": 5
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "faq.txt",
+          "section": "CAN I STAY AND WORK?",
+          "chunk_id": "faq.txt#00",
+          "distance": 0.141,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#00",
+          "distance": 0.151,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#01",
+          "distance": 0.162,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "DO YOU TAKE RESERVATIONS?",
+          "chunk_id": "faq.txt#03",
+          "distance": 0.168,
+          "relevant": true
+        },
+        {
+          "source": "story.txt",
+          "section": "THE ROASTING",
+          "chunk_id": "story.txt#04",
+          "distance": 0.169,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "faq.txt",
+        "hours_access.txt",
+        "story.txt"
+      ],
+      "top_distance": 0.141,
+      "llm_skipped": false,
+      "answer": "On Friday, you close at 22:00. You do not have to climb stairs to get in.\n\nSources: faq.txt, hours_access.txt, story.txt",
+      "cited_by_model": false,
+      "sources_appended": true,
+      "id": "C4",
+      "topic": "hours / accessibility",
+      "answerable": true,
+      "expected_sources": [
+        "hours_access.txt"
+      ],
+      "grounded": false,
+      "contradiction": "do not have to climb",
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "What time do you close on Friday, and do I have to climb stairs to get in?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "What time do you close on Friday, and do I have to climb stairs to get in?"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "faq.txt",
+          "section": "CAN I STAY AND WORK?",
+          "chunk_id": "faq.txt#00",
+          "distance": 0.141,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#00",
+          "distance": 0.151,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#01",
+          "distance": 0.162,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "faq.txt",
+        "hours_access.txt"
+      ],
+      "top_distance": 0.141,
+      "llm_skipped": false,
+      "answer": "On Friday, you close at 22:00. You do not have to climb stairs to get in, as the room is open from 8:00 to 22:00 on Friday.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C4",
+      "topic": "hours / accessibility",
+      "answerable": true,
+      "expected_sources": [
+        "hours_access.txt"
+      ],
+      "grounded": false,
+      "contradiction": "do not have to climb",
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "How long before opening do staff have to arrive?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "How long before opening do staff have to arrive?",
+        "top_k": 3,
+        "topic": "staff"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "staff_handbook.txt",
+          "section": "CLOSING",
+          "chunk_id": "staff_handbook.txt#02",
+          "distance": 0.179,
+          "relevant": true
+        },
+        {
+          "source": "staff_handbook.txt",
+          "section": "OPENING",
+          "chunk_id": "staff_handbook.txt#00",
+          "distance": 0.193,
+          "relevant": true
+        },
+        {
+          "source": "staff_handbook.txt",
+          "section": "SHIFTS",
+          "chunk_id": "staff_handbook.txt#03",
+          "distance": 0.196,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#00",
+          "distance": 0.171,
+          "relevant": true
+        },
+        {
+          "source": "hours_access.txt",
+          "section": "WHEN WE ARE OPEN",
+          "chunk_id": "hours_access.txt#01",
+          "distance": 0.171,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "hours_access.txt",
+        "staff_handbook.txt"
+      ],
+      "top_distance": 0.171,
+      "llm_skipped": false,
+      "answer": "Staff must arrive forty minutes before the door opens [source: staff_handbook.txt | section: OPENING].",
+      "cited_by_model": true,
+      "sources_appended": false,
+      "id": "C5",
+      "topic": "staff policy",
+      "answerable": true,
+      "expected_sources": [
+        "staff_handbook.txt"
+      ],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "How long before opening do staff have to arrive?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "staff",
+        "top_k": 3
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "staff_handbook.txt",
+          "section": "SHIFTS",
+          "chunk_id": "staff_handbook.txt#03",
+          "distance": 0.178,
+          "relevant": true
+        },
+        {
+          "source": "staff_handbook.txt",
+          "section": "CLOSING",
+          "chunk_id": "staff_handbook.txt#02",
+          "distance": 0.195,
+          "relevant": true
+        },
+        {
+          "source": "story.txt",
+          "section": "THE OWNER",
+          "chunk_id": "story.txt#00",
+          "distance": 0.203,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "staff_handbook.txt",
+        "story.txt"
+      ],
+      "top_distance": 0.178,
+      "llm_skipped": false,
+      "answer": "The reference material does not provide information about how long staff have to arrive before opening. Therefore, the answer cannot be determined from the given reference.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C5",
+      "topic": "staff policy",
+      "answerable": true,
+      "expected_sources": [
+        "staff_handbook.txt"
+      ],
+      "grounded": false,
+      "contradiction": null,
+      "expected_source_retrieved": true
+    },
+    {
+      "question": "Do you host live music or concerts?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "Do you host live music or concerts?"
+      },
+      "tool_chosen_by_llm": false,
+      "fallback": "LLM called no tool",
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "faq.txt",
+          "section": "DO YOU TAKE RESERVATIONS?",
+          "chunk_id": "faq.txt#03",
+          "distance": 0.191,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "CAN I STAY AND WORK?",
+          "chunk_id": "faq.txt#00",
+          "distance": 0.199,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "CHILDREN",
+          "chunk_id": "faq.txt#06",
+          "distance": 0.206,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "faq.txt"
+      ],
+      "top_distance": 0.191,
+      "llm_skipped": false,
+      "answer": "This information isn't in the café's documents.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C6",
+      "topic": "not in docs: live music",
+      "answerable": false,
+      "expected_sources": [],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": null
+    },
+    {
+      "question": "Do you host live music or concerts?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": null,
+      "args": null,
+      "tool_chosen_by_llm": false,
+      "fallback": null,
+      "top_k_clamped_from": null,
+      "tool_error": null,
+      "chunks": [],
+      "sources": [],
+      "top_distance": null,
+      "llm_skipped": false,
+      "answer": "I don't host live music or concerts at The Wandering Kettle.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C6",
+      "topic": "not in docs: live music",
+      "answerable": false,
+      "expected_sources": [],
+      "grounded": false,
+      "contradiction": "i don't host",
+      "expected_source_retrieved": null
+    },
+    {
+      "question": "Do you offer home delivery?",
+      "guard": true,
+      "model": "qwen3:1.7b",
+      "max_distance": 0.25,
+      "tool": "search_cafe_docs",
+      "args": {
+        "topic": "faq",
+        "query": "home delivery",
+        "top_k": 3
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "faq.txt",
+          "section": "TAKEAWAY",
+          "chunk_id": "faq.txt#07",
+          "distance": 0.215,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "CAN I STAY AND WORK?",
+          "chunk_id": "faq.txt#00",
+          "distance": 0.216,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "DO YOU TAKE RESERVATIONS?",
+          "chunk_id": "faq.txt#03",
+          "distance": 0.217,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "ALL DAY PLATES",
+          "chunk_id": "menu_food.txt#00",
+          "distance": 0.194,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#02",
+          "distance": 0.2,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "SANDWICHES",
+          "chunk_id": "menu_food.txt#01",
+          "distance": 0.204,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "faq.txt",
+        "menu_food.txt"
+      ],
+      "top_distance": 0.194,
+      "llm_skipped": false,
+      "answer": "This information isn't in the café's documents.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C7",
+      "topic": "not in docs: home delivery",
+      "answerable": false,
+      "expected_sources": [],
+      "grounded": true,
+      "contradiction": null,
+      "expected_source_retrieved": null
+    },
+    {
+      "question": "Do you offer home delivery?",
+      "guard": false,
+      "model": "qwen3:1.7b",
+      "max_distance": null,
+      "tool": "search_cafe_docs",
+      "args": {
+        "query": "home delivery",
+        "top_k": 3,
+        "topic": "faq"
+      },
+      "tool_chosen_by_llm": true,
+      "fallback": null,
+      "top_k_clamped_from": 1,
+      "tool_error": null,
+      "chunks": [
+        {
+          "source": "faq.txt",
+          "section": "TAKEAWAY",
+          "chunk_id": "faq.txt#07",
+          "distance": 0.215,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "CAN I STAY AND WORK?",
+          "chunk_id": "faq.txt#00",
+          "distance": 0.216,
+          "relevant": true
+        },
+        {
+          "source": "faq.txt",
+          "section": "DO YOU TAKE RESERVATIONS?",
+          "chunk_id": "faq.txt#03",
+          "distance": 0.217,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "ALL DAY PLATES",
+          "chunk_id": "menu_food.txt#00",
+          "distance": 0.194,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "PASTRY CASE",
+          "chunk_id": "menu_food.txt#02",
+          "distance": 0.2,
+          "relevant": true
+        },
+        {
+          "source": "menu_food.txt",
+          "section": "SANDWICHES",
+          "chunk_id": "menu_food.txt#01",
+          "distance": 0.204,
+          "relevant": true
+        }
+      ],
+      "sources": [
+        "faq.txt",
+        "menu_food.txt"
+      ],
+      "top_distance": 0.194,
+      "llm_skipped": false,
+      "answer": "No, we do not offer home delivery.",
+      "cited_by_model": false,
+      "sources_appended": false,
+      "id": "C7",
+      "topic": "not in docs: home delivery",
+      "answerable": false,
+      "expected_sources": [],
+      "grounded": false,
+      "contradiction": "we do not offer home delivery",
+      "expected_source_retrieved": null
+    }
+  ]
+}

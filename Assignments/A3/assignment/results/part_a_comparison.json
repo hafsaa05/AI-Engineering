@@ -1,0 +1,1085 @@
+{
+  "top_k": 3,
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "baseline_items": 7,
+  "improved_chunks": 42,
+  "summary": {
+    "baseline": {
+      "hit_at_1": 0.75,
+      "hit_at_3": 0.875,
+      "mrr": 0.8125,
+      "avg_top1_distance": 0.196675,
+      "avg_distance_at_k": 0.21031666666666668,
+      "avg_chars_per_result": 1481.75,
+      "avg_chars_at_k": 4445.25
+    },
+    "improved": {
+      "hit_at_1": 0.875,
+      "hit_at_3": 0.875,
+      "mrr": 0.875,
+      "avg_top1_distance": 0.1577375,
+      "avg_distance_at_k": 0.1776375,
+      "avg_chars_per_result": 293.25,
+      "avg_chars_at_k": 879.75
+    },
+    "improved+topic": {
+      "hit_at_1": 1.0,
+      "hit_at_3": 1.0,
+      "mrr": 1.0,
+      "avg_top1_distance": 0.1607125,
+      "avg_distance_at_k": 0.18856666666666666,
+      "avg_chars_per_result": 294.6666666666667,
+      "avg_chars_at_k": 884
+    }
+  },
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "menu",
+      "question": "What pastries do you sell?",
+      "expected": [
+        "menu_food.txt"
+      ],
+      "topic": "menu",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1743,
+            "mean_distance": 0.19503333333333334,
+            "chars_per_result": 1404.6666666666667,
+            "chars_total": 4214
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_food.txt",
+              "source": "menu_food.txt",
+              "section": "(whole file)",
+              "distance": 0.1743,
+              "chars": 1199,
+              "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2047,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 3,
+              "id": "allergens.txt",
+              "source": "allergens.txt",
+              "section": "(whole file)",
+              "distance": 0.2061,
+              "chars": 1618,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1461,
+            "mean_distance": 0.17026666666666668,
+            "chars_per_result": 323.3333333333333,
+            "chars_total": 970
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_food.txt#02",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.1461,
+              "chars": 371,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Croissant - $2.50 Almond croissant - $3.20 Cinnamon roll - $3.10 Lemon poppy seed cake - $2.9..."
+            },
+            {
+              "rank": 2,
+              "id": "story.txt#05",
+              "source": "story.txt",
+              "section": "THE NEIGHBOURHOOD",
+              "distance": 0.1822,
+              "chars": 379,
+              "snippet": "The Wandering Kettle - How This Place Started > THE NEIGHBOURHOOD The bicycle shop downstairs has been there since 1978 and its owner, Mr En..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt#03",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.1825,
+              "chars": 220,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Almond croissants usually disappear before noon on weekends. The banana bread is the only ite..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1461,
+            "mean_distance": 0.17496666666666666,
+            "chars_per_result": 314,
+            "chars_total": 942
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_food.txt#02",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.1461,
+              "chars": 371,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Croissant - $2.50 Almond croissant - $3.20 Cinnamon roll - $3.10 Lemon poppy seed cake - $2.9..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_food.txt#03",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.1825,
+              "chars": 220,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Almond croissants usually disappear before noon on weekends. The banana bread is the only ite..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt#01",
+              "source": "menu_food.txt",
+              "section": "SANDWICHES",
+              "distance": 0.1963,
+              "chars": 351,
+              "snippet": "The Wandering Kettle - Food Menu > SANDWICHES Ham and comte on baguette - $5.80 Roasted vegetable and hummus - $5.60 Egg salad on milk bread..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q2",
+      "category": "prices",
+      "question": "How much does a flat white cost?",
+      "expected": [
+        "menu_drinks.txt"
+      ],
+      "topic": "menu",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.2134,
+            "mean_distance": 0.22,
+            "chars_per_result": 1412.6666666666667,
+            "chars_total": 4238
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2134,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.223,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt",
+              "source": "menu_food.txt",
+              "section": "(whole file)",
+              "distance": 0.2236,
+              "chars": 1199,
+              "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1714,
+            "mean_distance": 0.18306666666666666,
+            "chars_per_result": 312.3333333333333,
+            "chars_total": 937
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt#00",
+              "source": "menu_drinks.txt",
+              "section": "ESPRESSO BAR",
+              "distance": 0.1714,
+              "chars": 135,
+              "snippet": "The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60"
+            },
+            {
+              "rank": 2,
+              "id": "menu_drinks.txt#01",
+              "source": "menu_drinks.txt",
+              "section": "ESPRESSO BAR",
+              "distance": 0.183,
+              "chars": 496,
+              "snippet": "The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Ever..."
+            },
+            {
+              "rank": 3,
+              "id": "staff_handbook.txt#01",
+              "source": "staff_handbook.txt",
+              "section": "OPENING",
+              "distance": 0.1948,
+              "chars": 306,
+              "snippet": "The Wandering Kettle - Notes for Staff > OPENING The float is $300 in mixed coins and notes. Check the grinder setting with a test shot. Aim..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1714,
+            "mean_distance": 0.18696666666666667,
+            "chars_per_result": 334,
+            "chars_total": 1002
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt#00",
+              "source": "menu_drinks.txt",
+              "section": "ESPRESSO BAR",
+              "distance": 0.1714,
+              "chars": 135,
+              "snippet": "The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60"
+            },
+            {
+              "rank": 2,
+              "id": "menu_drinks.txt#01",
+              "source": "menu_drinks.txt",
+              "section": "ESPRESSO BAR",
+              "distance": 0.183,
+              "chars": 496,
+              "snippet": "The Wandering Kettle - Drink Menu > ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Ever..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt#02",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.2065,
+              "chars": 371,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Croissant - $2.50 Almond croissant - $3.20 Cinnamon roll - $3.10 Lemon poppy seed cake - $2.9..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q3",
+      "category": "allergens",
+      "question": "I have a severe nut allergy. Is the almond croissant safe for me?",
+      "expected": [
+        "allergens.txt"
+      ],
+      "topic": "allergens",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1513,
+            "mean_distance": 0.18803333333333333,
+            "chars_per_result": 1486.3333333333333,
+            "chars_total": 4459
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "allergens.txt",
+              "source": "allergens.txt",
+              "section": "(whole file)",
+              "distance": 0.1513,
+              "chars": 1618,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_food.txt",
+              "source": "menu_food.txt",
+              "section": "(whole file)",
+              "distance": 0.1852,
+              "chars": 1199,
+              "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.2276,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.0884,
+            "mean_distance": 0.13353333333333334,
+            "chars_per_result": 300.6666666666667,
+            "chars_total": 902
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "allergens.txt#03",
+              "source": "allergens.txt",
+              "section": "NUTS",
+              "distance": 0.0884,
+              "chars": 311,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes > NUTS Almond croissants are made with almond paste and are handled on the same surface..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_food.txt#03",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.1452,
+              "chars": 220,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Almond croissants usually disappear before noon on weekends. The banana bread is the only ite..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt#02",
+              "source": "menu_food.txt",
+              "section": "PASTRY CASE",
+              "distance": 0.167,
+              "chars": 371,
+              "snippet": "The Wandering Kettle - Food Menu > PASTRY CASE Croissant - $2.50 Almond croissant - $3.20 Cinnamon roll - $3.10 Lemon poppy seed cake - $2.9..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.0884,
+            "mean_distance": 0.15653333333333333,
+            "chars_per_result": 255,
+            "chars_total": 765
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "allergens.txt#03",
+              "source": "allergens.txt",
+              "section": "NUTS",
+              "distance": 0.0884,
+              "chars": 311,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes > NUTS Almond croissants are made with almond paste and are handled on the same surface..."
+            },
+            {
+              "rank": 2,
+              "id": "allergens.txt#05",
+              "source": "allergens.txt",
+              "section": "EGGS",
+              "distance": 0.1858,
+              "chars": 191,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes > EGGS Egg salad and the scrambled eggs are the obvious ones. The croissant and the cin..."
+            },
+            {
+              "rank": 3,
+              "id": "allergens.txt#02",
+              "source": "allergens.txt",
+              "section": "WITHOUT WHEAT",
+              "distance": 0.1954,
+              "chars": 263,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes > WITHOUT WHEAT We have no gluten free bread. The rice porridge and the soup of the day..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q4",
+      "category": "hours",
+      "question": "Are you open on Wednesdays?",
+      "expected": [
+        "hours_access.txt"
+      ],
+      "topic": "hours",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": false,
+            "hit_at_3": true,
+            "reciprocal_rank": 0.5,
+            "top1_distance": 0.1818,
+            "mean_distance": 0.18456666666666666,
+            "chars_per_result": 1291,
+            "chars_total": 3873
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.1818,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 2,
+              "id": "hours_access.txt",
+              "source": "hours_access.txt",
+              "section": "(whole file)",
+              "distance": 0.1819,
+              "chars": 1277,
+              "snippet": "The Wandering Kettle - Hours and Directions WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 t..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_food.txt",
+              "source": "menu_food.txt",
+              "section": "(whole file)",
+              "distance": 0.19,
+              "chars": 1199,
+              "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1355,
+            "mean_distance": 0.1582,
+            "chars_per_result": 313,
+            "chars_total": 939
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "hours_access.txt#00",
+              "source": "hours_access.txt",
+              "section": "WHEN WE ARE OPEN",
+              "distance": 0.1355,
+              "chars": 412,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00..."
+            },
+            {
+              "rank": 2,
+              "id": "hours_access.txt#01",
+              "source": "hours_access.txt",
+              "section": "WHEN WE ARE OPEN",
+              "distance": 0.1667,
+              "chars": 206,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN We also close for the first week of January and for three days in mid August...."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#00",
+              "source": "faq.txt",
+              "section": "CAN I STAY AND WORK?",
+              "distance": 0.1724,
+              "chars": 321,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we as..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1355,
+            "mean_distance": 0.16873333333333332,
+            "chars_per_result": 325.6666666666667,
+            "chars_total": 977
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "hours_access.txt#00",
+              "source": "hours_access.txt",
+              "section": "WHEN WE ARE OPEN",
+              "distance": 0.1355,
+              "chars": 412,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00..."
+            },
+            {
+              "rank": 2,
+              "id": "hours_access.txt#01",
+              "source": "hours_access.txt",
+              "section": "WHEN WE ARE OPEN",
+              "distance": 0.1667,
+              "chars": 206,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN We also close for the first week of January and for three days in mid August...."
+            },
+            {
+              "rank": 3,
+              "id": "hours_access.txt#04",
+              "source": "hours_access.txt",
+              "section": "PARKING AND BICYCLES",
+              "distance": 0.204,
+              "chars": 359,
+              "snippet": "The Wandering Kettle - Hours and Directions > PARKING AND BICYCLES We have no car park. The coin lot behind the post office charges $2.00 pe..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q5",
+      "category": "accessibility",
+      "question": "Is the cafe accessible for someone in a wheelchair?",
+      "expected": [
+        "hours_access.txt"
+      ],
+      "topic": "hours",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": false,
+            "hit_at_3": false,
+            "reciprocal_rank": 0.0,
+            "top1_distance": 0.2203,
+            "mean_distance": 0.22496666666666668,
+            "chars_per_result": 1552.3333333333333,
+            "chars_total": 4657
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2203,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.2258,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            },
+            {
+              "rank": 3,
+              "id": "allergens.txt",
+              "source": "allergens.txt",
+              "section": "(whole file)",
+              "distance": 0.2288,
+              "chars": 1618,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": false,
+            "hit_at_3": false,
+            "reciprocal_rank": 0.0,
+            "top1_distance": 0.2063,
+            "mean_distance": 0.2121,
+            "chars_per_result": 264.3333333333333,
+            "chars_total": 793
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "menu_drinks.txt#04",
+              "source": "menu_drinks.txt",
+              "section": "TEA AND OTHER THINGS",
+              "distance": 0.2063,
+              "chars": 296,
+              "snippet": "The Wandering Kettle - Drink Menu > TEA AND OTHER THINGS It is closer to melted chocolate than to cocoa, and we serve it in a small cup beca..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#06",
+              "source": "faq.txt",
+              "section": "CHILDREN",
+              "distance": 0.2143,
+              "chars": 176,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CHILDREN Very welcome. We have two high chairs and a box of wooden blocks under the book she..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#00",
+              "source": "faq.txt",
+              "section": "CAN I STAY AND WORK?",
+              "distance": 0.2157,
+              "chars": 321,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we as..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.2301,
+            "mean_distance": 0.2425,
+            "chars_per_result": 342.6666666666667,
+            "chars_total": 1028
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "hours_access.txt#02",
+              "source": "hours_access.txt",
+              "section": "WHERE WE ARE",
+              "distance": 0.2301,
+              "chars": 257,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHERE WE ARE 3-14-2 Kitasawa, second floor, above the bicycle repair shop. There is no sign at..."
+            },
+            {
+              "rank": 2,
+              "id": "hours_access.txt#04",
+              "source": "hours_access.txt",
+              "section": "PARKING AND BICYCLES",
+              "distance": 0.243,
+              "chars": 359,
+              "snippet": "The Wandering Kettle - Hours and Directions > PARKING AND BICYCLES We have no car park. The coin lot behind the post office charges $2.00 pe..."
+            },
+            {
+              "rank": 3,
+              "id": "hours_access.txt#00",
+              "source": "hours_access.txt",
+              "section": "WHEN WE ARE OPEN",
+              "distance": 0.2544,
+              "chars": 412,
+              "snippet": "The Wandering Kettle - Hours and Directions > WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q6",
+      "category": "pets",
+      "question": "Can I bring my pet?",
+      "expected": [
+        "faq.txt"
+      ],
+      "topic": "faq",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.2052,
+            "mean_distance": 0.22296666666666667,
+            "chars_per_result": 1552.3333333333333,
+            "chars_total": 4657
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.2052,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            },
+            {
+              "rank": 2,
+              "id": "allergens.txt",
+              "source": "allergens.txt",
+              "section": "(whole file)",
+              "distance": 0.2284,
+              "chars": 1618,
+              "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+            },
+            {
+              "rank": 3,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2353,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1734,
+            "mean_distance": 0.18433333333333332,
+            "chars_per_result": 244,
+            "chars_total": 732
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt#05",
+              "source": "faq.txt",
+              "section": "ANIMALS",
+              "distance": 0.1734,
+              "chars": 235,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > ANIMALS Dogs are welcome on the small terrace at the top of the stairs, but not inside the r..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#06",
+              "source": "faq.txt",
+              "section": "CHILDREN",
+              "distance": 0.1887,
+              "chars": 176,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CHILDREN Very welcome. We have two high chairs and a box of wooden blocks under the book she..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#00",
+              "source": "faq.txt",
+              "section": "CAN I STAY AND WORK?",
+              "distance": 0.1909,
+              "chars": 321,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we as..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1734,
+            "mean_distance": 0.18433333333333332,
+            "chars_per_result": 244,
+            "chars_total": 732
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt#05",
+              "source": "faq.txt",
+              "section": "ANIMALS",
+              "distance": 0.1734,
+              "chars": 235,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > ANIMALS Dogs are welcome on the small terrace at the top of the stairs, but not inside the r..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#06",
+              "source": "faq.txt",
+              "section": "CHILDREN",
+              "distance": 0.1887,
+              "chars": 176,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CHILDREN Very welcome. We have two high chairs and a box of wooden blocks under the book she..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#00",
+              "source": "faq.txt",
+              "section": "CAN I STAY AND WORK?",
+              "distance": 0.1909,
+              "chars": 321,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we as..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q7",
+      "category": "staff policy",
+      "question": "How long is a staff member's break during a long shift?",
+      "expected": [
+        "staff_handbook.txt"
+      ],
+      "topic": "staff",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.2003,
+            "mean_distance": 0.2159,
+            "chars_per_result": 1577.3333333333333,
+            "chars_total": 4732
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "staff_handbook.txt",
+              "source": "staff_handbook.txt",
+              "section": "(whole file)",
+              "distance": 0.2003,
+              "chars": 1693,
+              "snippet": "The Wandering Kettle - Notes for Staff OPENING Arrive forty minutes before the door opens. Switch on the espresso machine first, because it..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2199,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.2275,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1412,
+            "mean_distance": 0.17149999999999999,
+            "chars_per_result": 364.3333333333333,
+            "chars_total": 1093
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "staff_handbook.txt#03",
+              "source": "staff_handbook.txt",
+              "section": "SHIFTS",
+              "distance": 0.1412,
+              "chars": 330,
+              "snippet": "The Wandering Kettle - Notes for Staff > SHIFTS Two people on the floor at all times, three on Friday and Saturday evenings. Swap shifts fre..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#00",
+              "source": "faq.txt",
+              "section": "CAN I STAY AND WORK?",
+              "distance": 0.1742,
+              "chars": 321,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we as..."
+            },
+            {
+              "rank": 3,
+              "id": "staff_handbook.txt#02",
+              "source": "staff_handbook.txt",
+              "section": "CLOSING",
+              "distance": 0.1991,
+              "chars": 442,
+              "snippet": "The Wandering Kettle - Notes for Staff > CLOSING Last order is fifteen minutes before the posted closing time. After the final customer leav..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1412,
+            "mean_distance": 0.1864,
+            "chars_per_result": 318,
+            "chars_total": 954
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "staff_handbook.txt#03",
+              "source": "staff_handbook.txt",
+              "section": "SHIFTS",
+              "distance": 0.1412,
+              "chars": 330,
+              "snippet": "The Wandering Kettle - Notes for Staff > SHIFTS Two people on the floor at all times, three on Friday and Saturday evenings. Swap shifts fre..."
+            },
+            {
+              "rank": 2,
+              "id": "staff_handbook.txt#02",
+              "source": "staff_handbook.txt",
+              "section": "CLOSING",
+              "distance": 0.1991,
+              "chars": 442,
+              "snippet": "The Wandering Kettle - Notes for Staff > CLOSING Last order is fifteen minutes before the posted closing time. After the final customer leav..."
+            },
+            {
+              "rank": 3,
+              "id": "staff_handbook.txt#04",
+              "source": "staff_handbook.txt",
+              "section": "WHAT TO WEAR",
+              "distance": 0.2189,
+              "chars": 182,
+              "snippet": "The Wandering Kettle - Notes for Staff > WHAT TO WEAR Whatever you like, with an apron over it. Closed shoes, because we drop things. Long h..."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "Q8",
+      "category": "paraphrase (no keyword overlap)",
+      "question": "Where can I plug in my phone?",
+      "expected": [
+        "faq.txt"
+      ],
+      "topic": "faq",
+      "setups": {
+        "baseline": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.2268,
+            "mean_distance": 0.23106666666666667,
+            "chars_per_result": 1577.3333333333333,
+            "chars_total": 4732
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt",
+              "source": "faq.txt",
+              "section": "(whole file)",
+              "distance": 0.2268,
+              "chars": 1642,
+              "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+            },
+            {
+              "rank": 2,
+              "id": "menu_drinks.txt",
+              "source": "menu_drinks.txt",
+              "section": "(whole file)",
+              "distance": 0.2314,
+              "chars": 1397,
+              "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+            },
+            {
+              "rank": 3,
+              "id": "staff_handbook.txt",
+              "source": "staff_handbook.txt",
+              "section": "(whole file)",
+              "distance": 0.235,
+              "chars": 1693,
+              "snippet": "The Wandering Kettle - Notes for Staff OPENING Arrive forty minutes before the door opens. Switch on the espresso machine first, because it..."
+            }
+          ]
+        },
+        "improved": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1996,
+            "mean_distance": 0.2081,
+            "chars_per_result": 224,
+            "chars_total": 672
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt#01",
+              "source": "faq.txt",
+              "section": "IS THERE WIRELESS INTERNET?",
+              "distance": 0.1996,
+              "chars": 216,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > IS THERE WIRELESS INTERNET? Yes. The network is called kettle-guest and the password is prin..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#04",
+              "source": "faq.txt",
+              "section": "PAYMENT",
+              "distance": 0.2116,
+              "chars": 255,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > PAYMENT Cash, all the usual contactless cards, and the two common QR payment apps. We do not..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#07",
+              "source": "faq.txt",
+              "section": "TAKEAWAY",
+              "distance": 0.2131,
+              "chars": 201,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > TAKEAWAY Everything on the drink menu can go in a paper cup. Bring your own container and we..."
+            }
+          ]
+        },
+        "improved+topic": {
+          "metrics": {
+            "hit_at_1": true,
+            "hit_at_3": true,
+            "reciprocal_rank": 1.0,
+            "top1_distance": 0.1996,
+            "mean_distance": 0.2081,
+            "chars_per_result": 224,
+            "chars_total": 672
+          },
+          "results": [
+            {
+              "rank": 1,
+              "id": "faq.txt#01",
+              "source": "faq.txt",
+              "section": "IS THERE WIRELESS INTERNET?",
+              "distance": 0.1996,
+              "chars": 216,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > IS THERE WIRELESS INTERNET? Yes. The network is called kettle-guest and the password is prin..."
+            },
+            {
+              "rank": 2,
+              "id": "faq.txt#04",
+              "source": "faq.txt",
+              "section": "PAYMENT",
+              "distance": 0.2116,
+              "chars": 255,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > PAYMENT Cash, all the usual contactless cards, and the two common QR payment apps. We do not..."
+            },
+            {
+              "rank": 3,
+              "id": "faq.txt#07",
+              "source": "faq.txt",
+              "section": "TAKEAWAY",
+              "distance": 0.2131,
+              "chars": 201,
+              "snippet": "The Wandering Kettle - Questions We Get Asked > TAKEAWAY Everything on the drink menu can go in a paper cup. Bring your own container and we..."
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

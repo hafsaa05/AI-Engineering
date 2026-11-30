@@ -1,0 +1,264 @@
+{
+  "retrieval": "baseline: original whole-file index (1 file = 1 item)",
+  "collection": "documents",
+  "embedding_model": "intfloat/multilingual-e5-small",
+  "top_k": 3,
+  "questions": [
+    {
+      "id": "Q1",
+      "category": "menu",
+      "question": "What pastries do you sell?",
+      "expected": [
+        "menu_food.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "menu_food.txt",
+          "distance": 0.1743,
+          "chars": 1199,
+          "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+        },
+        {
+          "rank": 2,
+          "source": "menu_drinks.txt",
+          "distance": 0.2047,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 3,
+          "source": "allergens.txt",
+          "distance": 0.2061,
+          "chars": 1618,
+          "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+        }
+      ]
+    },
+    {
+      "id": "Q2",
+      "category": "prices",
+      "question": "How much does a flat white cost?",
+      "expected": [
+        "menu_drinks.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "menu_drinks.txt",
+          "distance": 0.2134,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 2,
+          "source": "faq.txt",
+          "distance": 0.223,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        },
+        {
+          "rank": 3,
+          "source": "menu_food.txt",
+          "distance": 0.2236,
+          "chars": 1199,
+          "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+        }
+      ]
+    },
+    {
+      "id": "Q3",
+      "category": "allergens",
+      "question": "I have a severe nut allergy. Is the almond croissant safe for me?",
+      "expected": [
+        "allergens.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "allergens.txt",
+          "distance": 0.1513,
+          "chars": 1618,
+          "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+        },
+        {
+          "rank": 2,
+          "source": "menu_food.txt",
+          "distance": 0.1852,
+          "chars": 1199,
+          "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+        },
+        {
+          "rank": 3,
+          "source": "faq.txt",
+          "distance": 0.2276,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        }
+      ]
+    },
+    {
+      "id": "Q4",
+      "category": "hours",
+      "question": "Are you open on Wednesdays?",
+      "expected": [
+        "hours_access.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "menu_drinks.txt",
+          "distance": 0.1818,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 2,
+          "source": "hours_access.txt",
+          "distance": 0.1819,
+          "chars": 1277,
+          "snippet": "The Wandering Kettle - Hours and Directions WHEN WE ARE OPEN Monday: 8:00 to 18:00 Tuesday: 8:00 to 18:00 Wednesday: closed Thursday: 8:00 t..."
+        },
+        {
+          "rank": 3,
+          "source": "menu_food.txt",
+          "distance": 0.19,
+          "chars": 1199,
+          "snippet": "The Wandering Kettle - Food Menu ALL DAY PLATES Soft scrambled eggs on sourdough - $6.20 Mushroom toast with thyme - $6.60 Soup of the day w..."
+        }
+      ]
+    },
+    {
+      "id": "Q5",
+      "category": "accessibility",
+      "question": "Is the cafe accessible for someone in a wheelchair?",
+      "expected": [
+        "hours_access.txt"
+      ],
+      "hit_at_3": false,
+      "results": [
+        {
+          "rank": 1,
+          "source": "menu_drinks.txt",
+          "distance": 0.2203,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 2,
+          "source": "faq.txt",
+          "distance": 0.2258,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        },
+        {
+          "rank": 3,
+          "source": "allergens.txt",
+          "distance": 0.2288,
+          "chars": 1618,
+          "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+        }
+      ]
+    },
+    {
+      "id": "Q6",
+      "category": "pets",
+      "question": "Can I bring my pet?",
+      "expected": [
+        "faq.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "faq.txt",
+          "distance": 0.2052,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        },
+        {
+          "rank": 2,
+          "source": "allergens.txt",
+          "distance": 0.2284,
+          "chars": 1618,
+          "snippet": "The Wandering Kettle - Ingredients and Dietary Notes PLEASE TELL US Tell the person at the register before you order. The kitchen is small a..."
+        },
+        {
+          "rank": 3,
+          "source": "menu_drinks.txt",
+          "distance": 0.2353,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        }
+      ]
+    },
+    {
+      "id": "Q7",
+      "category": "staff policy",
+      "question": "How long is a staff member's break during a long shift?",
+      "expected": [
+        "staff_handbook.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "staff_handbook.txt",
+          "distance": 0.2003,
+          "chars": 1693,
+          "snippet": "The Wandering Kettle - Notes for Staff OPENING Arrive forty minutes before the door opens. Switch on the espresso machine first, because it..."
+        },
+        {
+          "rank": 2,
+          "source": "menu_drinks.txt",
+          "distance": 0.2199,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 3,
+          "source": "faq.txt",
+          "distance": 0.2275,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        }
+      ]
+    },
+    {
+      "id": "Q8",
+      "category": "paraphrase (no keyword overlap)",
+      "question": "Where can I plug in my phone?",
+      "expected": [
+        "faq.txt"
+      ],
+      "hit_at_3": true,
+      "results": [
+        {
+          "rank": 1,
+          "source": "faq.txt",
+          "distance": 0.2268,
+          "chars": 1642,
+          "snippet": "The Wandering Kettle - Questions We Get Asked CAN I STAY AND WORK? Yes, on most days. We ask for one order every ninety minutes, and we ask..."
+        },
+        {
+          "rank": 2,
+          "source": "menu_drinks.txt",
+          "distance": 0.2314,
+          "chars": 1397,
+          "snippet": "The Wandering Kettle - Drink Menu ESPRESSO BAR Espresso - $2.80 Americano - $3.20 Flat White - $4.00 Cafe Latte - $4.20 Mocha - $4.60 Every..."
+        },
+        {
+          "rank": 3,
+          "source": "staff_handbook.txt",
+          "distance": 0.235,
+          "chars": 1693,
+          "snippet": "The Wandering Kettle - Notes for Staff OPENING Arrive forty minutes before the door opens. Switch on the espresso machine first, because it..."
+        }
+      ]
+    }
+  ]
+}
