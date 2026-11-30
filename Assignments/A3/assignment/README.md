@@ -1,7 +1,8 @@
 # AI Engineering Assignment 03: MCP + RAG on "The Wandering Kettle"
 
-Built on the starter repo `t-ishii66/mcp-rag-from-scratch`. **No starter file is
-modified.** All new work is in `assignment/`, and every result is written to
+Built on the starter repo `t-ishii66/mcp-rag-from-scratch`. **No starter code is
+modified.** Its README moved to `docs/STARTER_README.md` (and `pyproject.toml` points
+there), and `.gitignore` has one extra line. All new work is in `assignment/`, and every result is written to
 `assignment/results/`.
 
 | Part | Folder | What it does |

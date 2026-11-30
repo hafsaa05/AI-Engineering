@@ -2,7 +2,7 @@
 name = "mcp-rag-server"
 version = "0.1.0"
 description = "A teaching project: MCP and RAG built from scratch"
-readme = "README-jp.md"
+readme = "docs/STARTER_README-jp.md"
 requires-python = ">=3.11"
 dependencies = [
     # v2 replaced FastMCP with MCPServer. v1 is not compatible.
